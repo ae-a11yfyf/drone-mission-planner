@@ -104,35 +104,40 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 powershell -ExecutionPolicy Bypass -File .\build_exe.ps1
 ```
-Le script lance d'abord **toute la suite de tests** (il s'arrête au moindre échec), compile, vérifie
-qu'aucun fichier personnel n'est embarqué, puis produit :
-- `dist\Drone-Mission-Planner\Drone-Mission-Planner.exe`
-- `release\Drone-Mission-Planner-v1.0.0-windows-x64.zip` et son empreinte `.zip.sha256`
+Le script lance d'abord **toute la suite de tests** (il s'arrête au moindre échec), compile un
+**exécutable unique**, vérifie son contenu (pythonnet, WebView2, interface, licence présents ; aucun fichier
+personnel), puis produit :
+- `release\Drone-Mission-Planner-v<version>-windows-x64.exe`
+- son empreinte `release\Drone-Mission-Planner-v<version>-windows-x64.exe.sha256`
+
+Pourquoi un fichier unique : un `.zip` téléchargé puis extrait par l'Explorateur marque chaque DLL
+« provenant d'Internet » et .NET refuse alors de charger pythonnet (`Failed to resolve
+Python.Runtime.Loader.Initialize`). L'exe unique décompresse lui-même ses DLL, sans cette marque.
 
 Testez l'exécutable avant de le publier (lancement, carte, export d'une mission d'essai).
 Les dossiers `.venv`, `dist`, `build` et `release` sont exclus par `.gitignore`.
 
 ---
 
-## 6. Publier la version dans GitHub Releases
+## 6. Publier la version dans GitHub Releases (ex. v1.0.1)
 
 ```powershell
-gh auth login      # si ce n'est pas déjà fait
-gh release create v1.0.0 `
-  "release\Drone-Mission-Planner-v1.0.0-windows-x64.zip" `
-  "release\Drone-Mission-Planner-v1.0.0-windows-x64.zip.sha256" `
+gh release create v1.0.1 `
+  "release\Drone-Mission-Planner-v1.0.1-windows-x64.exe" `
+  "release\Drone-Mission-Planner-v1.0.1-windows-x64.exe.sha256" `
   --repo ae-a11yfyf/drone-mission-planner `
-  --title "Drone Mission Planner v1.0.0" `
-  --notes "Première version publique. Téléchargez le .zip, vérifiez l'empreinte SHA-256, décompressez puis lancez Drone-Mission-Planner.exe. Lisez les consignes de sécurité du README avant tout vol."
+  --target main `
+  --title "Drone Mission Planner v1.0.1" `
+  --notes "Exécutable unique autonome : téléchargez-le, vérifiez l'empreinte SHA-256 puis lancez-le (rien à décompresser). Corrige l'échec de démarrage de la v1.0.0 (Python.Runtime.dll bloquée après extraction du .zip). Lisez les consignes de sécurité du README avant tout vol."
+gh release view v1.0.1 --repo ae-a11yfyf/drone-mission-planner --web
 ```
-Vérifiez la page `https://github.com/ae-a11yfyf/drone-mission-planner/releases` : la version
-v1.0.0 doit proposer le `.zip` et le `.sha256`.
 
 ---
 
 ## 7. Versions suivantes
 
-1. Modifiez `APP_VERSION` dans `backend/config.py` (ex. `1.0.1`).
+1. Modifiez `APP_VERSION` dans `backend/config.py` (ex. `1.0.2`) et les noms de fichiers du `README.md`.
 2. `git add .` → `git commit -m "fix: ..."` → `git push`.
 3. `powershell -ExecutionPolicy Bypass -File .\build_exe.ps1`
-4. `gh release create v1.0.1 release\Drone-Mission-Planner-v1.0.1-windows-x64.zip release\Drone-Mission-Planner-v1.0.1-windows-x64.zip.sha256 --repo ae-a11yfyf/drone-mission-planner --title "Drone Mission Planner v1.0.1" --notes "..."`
+4. `gh release create v1.0.2` avec les deux fichiers `release\Drone-Mission-Planner-v1.0.2-windows-x64.exe(.sha256)`,
+   comme à l'étape 6.

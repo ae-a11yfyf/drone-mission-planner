@@ -73,14 +73,16 @@ termine pas par un atterrissage, ou qui fait chuter les gaz sous la moitié du s
 
 1. Téléchargez la dernière version sur la page
    **[Releases](https://github.com/ae-a11yfyf/drone-mission-planner/releases/latest)** :
-   `Drone-Mission-Planner-v1.0.0-windows-x64.zip` et son fichier `.sha256`.
-2. *(Recommandé)* Vérifiez l'intégrité de l'archive dans PowerShell, puis comparez au contenu du `.sha256` :
+   `Drone-Mission-Planner-v1.0.1-windows-x64.exe` et son fichier `.sha256`.
+2. *(Recommandé)* Vérifiez l'intégrité du fichier dans PowerShell, puis comparez au contenu du `.sha256` :
    ```powershell
-   Get-FileHash .\Drone-Mission-Planner-v1.0.0-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Drone-Mission-Planner-v1.0.1-windows-x64.exe -Algorithm SHA256
    ```
-3. Décompressez l'archive, ouvrez le dossier `Drone-Mission-Planner` et lancez **`Drone-Mission-Planner.exe`**.
+3. Lancez directement **`Drone-Mission-Planner-v1.0.1-windows-x64.exe`** : c'est un fichier unique et autonome,
+   rien à décompresser ni à installer. Le premier démarrage prend quelques secondes (décompression interne).
 4. L'exécutable n'est pas signé : si Windows SmartScreen s'affiche, cliquez sur *Informations complémentaires*
-   puis *Exécuter quand même*.
+   puis *Exécuter quand même*. Certains antivirus peuvent signaler à tort un exécutable PyInstaller non signé :
+   vérifiez alors l'empreinte SHA-256 ci-dessus.
 
 L'application utilise le composant **Microsoft Edge WebView2**, déjà présent sur Windows 11 et sur les
 Windows 10 à jour. Une connexion Internet est nécessaire pour les fonds de carte et le relief.
@@ -114,7 +116,7 @@ pip install -r requirements-dev.txt
 python run.py             # application de bureau
 python run.py --browser   # interface dans le navigateur (développement)
 python -m pytest          # suite de tests (échec au moindre avertissement)
-powershell -ExecutionPolicy Bypass -File .\build_exe.ps1   # tests + exe + archive de release (dossier release\)
+powershell -ExecutionPolicy Bypass -File .\build_exe.ps1   # tests + exe unique de release (dossier release\)
 ```
 Python **3.11 ou plus récent** ; développé et testé avec **Python 3.14** sous Windows 11.
 

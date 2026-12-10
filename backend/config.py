@@ -6,7 +6,7 @@ from pathlib import Path
 
 APP_NAME = "Drone Mission Planner"
 APP_SLUG = "drone-mission-planner"  # User-Agent HTTP, nom de fichier journal
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 HOST = "127.0.0.1"
 
 # --- Altimétrie -------------------------------------------------------------
