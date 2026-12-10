@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------------------
+# Drone Mission Planner — fichiers à ne JAMAIS publier
+# ---------------------------------------------------------------------------
+
+# Environnements & caches Python / Node
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# Compilation de l'exécutable (PyInstaller) et archives de release
+dist/
+build/
+release/
+*.spec
+
+# Données locales, bases, journaux
+data/
+AppData/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.bbl
+*.bfl
+*.txt
+# … sauf les fichiers texte du projet lui-même :
+!requirements.txt
+!requirements-dev.txt
+!frontend/fonts/LICENSE-*.txt
+
+# Missions exportées : elles contiennent des coordonnées GPS réelles (données personnelles)
+*.mav
+*.mission
+*.waypoints
+*.plan
+*.kml
+*.gpx
+
+# Profils d'appareils et secrets
+profiles.json
+*.bak
+.env
+.env.*
+*.pem
+*.key
+
+# Systèmes & éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/
